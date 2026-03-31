@@ -36,43 +36,77 @@ export default function WhyUs() {
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="why-us" className="py-24 bg-white" ref={ref}>
+    <section id="why-us" className="py-24 bg-white overflow-hidden" ref={ref}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-navy mb-4">
-            Why Choose Five Star?
-          </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            There&apos;s a reason every single customer recommends us. Here&apos;s
-            what sets us apart.
-          </p>
-        </motion.div>
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* Left: Image */}
+          <motion.div
+            initial={{ opacity: 0, x: -60 }}
+            animate={inView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.7 }}
+            className="relative rounded-2xl overflow-hidden h-[400px] lg:h-[560px]"
+          >
+            <div
+              className="absolute inset-0 bg-cover bg-center"
+              style={{
+                backgroundImage:
+                  "url('https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&w=800&q=80')",
+              }}
+            />
+            <div className="absolute inset-0 bg-navy/30" />
+            {/* Gold accent corners */}
+            <div className="absolute top-0 left-0 w-24 h-24">
+              <div className="absolute top-0 left-0 w-full h-1 bg-gold" />
+              <div className="absolute top-0 left-0 h-full w-1 bg-gold" />
+            </div>
+            <div className="absolute bottom-0 right-0 w-24 h-24">
+              <div className="absolute bottom-0 right-0 w-full h-1 bg-gold" />
+              <div className="absolute bottom-0 right-0 h-full w-1 bg-gold" />
+            </div>
+          </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {points.map((point, i) => (
+          {/* Right: Trust points */}
+          <div>
             <motion.div
-              key={point.title}
-              initial={{ opacity: 0, x: -30 }}
-              animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.5, delay: i * 0.12 }}
-              className="text-center"
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5 }}
+              className="mb-10"
             >
-              <div className="w-16 h-16 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-5">
-                <point.icon className="h-8 w-8 text-gold" />
-              </div>
-              <h3 className="text-lg font-bold text-navy mb-2">
-                {point.title}
-              </h3>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                {point.description}
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-navy mb-4">
+                Why Choose
+                <br />
+                <span className="text-gold">Five Star?</span>
+              </h2>
+              <p className="text-gray-500">
+                There&apos;s a reason every single customer recommends us.
               </p>
             </motion.div>
-          ))}
+
+            <div className="space-y-8">
+              {points.map((point, i) => (
+                <motion.div
+                  key={point.title}
+                  initial={{ opacity: 0, x: 60 }}
+                  animate={inView ? { opacity: 1, x: 0 } : {}}
+                  transition={{ duration: 0.5, delay: 0.2 + i * 0.15 }}
+                  className="flex gap-5"
+                >
+                  <div className="shrink-0 w-14 h-14 rounded-xl bg-gold/10 flex items-center justify-center">
+                    <point.icon className="h-7 w-7 text-gold" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-navy mb-1">
+                      {point.title}
+                    </h3>
+                    <p className="text-gray-500 text-sm leading-relaxed">
+                      {point.description}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -32,10 +32,10 @@ export default function Areas() {
           transition={{ duration: 0.5 }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-navy mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-navy mb-4">
             Serving All Gold Coast Suburbs
           </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
+          <p className="text-gray-500 max-w-2xl mx-auto">
             From Coomera to Coolangatta, we cover the entire Gold Coast region.
             Local knowledge, reliable service.
           </p>
@@ -47,14 +47,17 @@ export default function Areas() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="flex flex-wrap justify-center gap-3"
         >
-          {suburbs.map((suburb) => (
-            <span
+          {suburbs.map((suburb, i) => (
+            <motion.span
               key={suburb}
-              className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-navy border border-gray-200 shadow-sm"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={inView ? { opacity: 1, scale: 1 } : {}}
+              transition={{ duration: 0.3, delay: 0.2 + i * 0.05 }}
+              className="suburb-chip inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-navy border border-gray-200 shadow-sm cursor-default"
             >
               <MapPin className="h-3.5 w-3.5 text-gold" />
               {suburb}
-            </span>
+            </motion.span>
           ))}
         </motion.div>
 
@@ -62,7 +65,7 @@ export default function Areas() {
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
           transition={{ duration: 0.5, delay: 0.4 }}
-          className="text-center text-gray-500 text-sm mt-8"
+          className="text-center text-gray-400 text-sm mt-8"
         >
           Don&apos;t see your suburb? We likely cover it — give us a call!
         </motion.p>

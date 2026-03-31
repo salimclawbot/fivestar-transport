@@ -40,38 +40,55 @@ export default function Testimonials() {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-4">
             What Our Customers Say
           </h2>
-          <p className="text-white/60 max-w-2xl mx-auto">
+          <p className="text-white/50 max-w-2xl mx-auto">
             34 five-star reviews and counting. 100% of our customers recommend
             us.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        {/* Horizontal scroll on mobile, grid on desktop */}
+        <div className="flex md:grid md:grid-cols-2 gap-6 overflow-x-auto md:overflow-visible pb-4 md:pb-0 snap-x snap-mandatory md:snap-none -mx-4 px-4 md:mx-0 md:px-0">
           {testimonials.map((t, i) => (
             <motion.div
               key={t.name}
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: i * 0.12 }}
-              className="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10"
+              className="min-w-[85vw] sm:min-w-[70vw] md:min-w-0 snap-center bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10 hover:border-gold/30 transition-all duration-300"
             >
+              {/* Large gold quote mark */}
+              <div className="text-gold/30 text-6xl font-serif leading-none mb-2 select-none">
+                &ldquo;
+              </div>
+
+              {/* Animated stars */}
               <div className="flex gap-0.5 mb-4">
                 {[...Array(5)].map((_, j) => (
-                  <Star
+                  <motion.div
                     key={j}
-                    className="h-5 w-5 fill-gold text-gold"
-                  />
+                    initial={{ opacity: 0, scale: 0 }}
+                    animate={
+                      inView ? { opacity: 1, scale: 1 } : {}
+                    }
+                    transition={{
+                      duration: 0.3,
+                      delay: 0.3 + i * 0.12 + j * 0.08,
+                    }}
+                  >
+                    <Star className="h-5 w-5 fill-gold text-gold" />
+                  </motion.div>
                 ))}
               </div>
-              <p className="text-white/80 leading-relaxed mb-4">
-                &ldquo;{t.text}&rdquo;
+
+              <p className="text-white/80 leading-relaxed mb-6">
+                {t.text}
               </p>
-              <div>
+              <div className="border-t border-white/10 pt-4">
                 <p className="font-semibold text-white">{t.name}</p>
-                <p className="text-sm text-white/50">{t.location}</p>
+                <p className="text-sm text-white/40">{t.location}</p>
               </div>
             </motion.div>
           ))}

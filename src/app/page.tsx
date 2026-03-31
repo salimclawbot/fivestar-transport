@@ -1,7 +1,9 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import DiagonalDivider from "@/components/DiagonalDivider";
 import Stats from "@/components/Stats";
 import Services from "@/components/Services";
+import SocialProof from "@/components/SocialProof";
 import WhyUs from "@/components/WhyUs";
 import Testimonials from "@/components/Testimonials";
 import Areas from "@/components/Areas";
@@ -14,8 +16,10 @@ export default function Home() {
     <>
       <Navbar />
       <Hero />
+      <DiagonalDivider />
       <Stats />
       <Services />
+      <SocialProof />
       <WhyUs />
       <Testimonials />
       <Areas />

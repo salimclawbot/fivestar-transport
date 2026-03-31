@@ -17,3 +17,83 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
 }
+
+/* ── Star Particles ── */
+@keyframes float-up {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.star-particle {
+  position: absolute;
+  color: #F5A623;
+  opacity: 0;
+  animation: float-up linear infinite;
+  pointer-events: none;
+  text-shadow: 0 0 6px rgba(245, 166, 35, 0.6);
+}
+
+.star-particle:nth-child(1) { left: 5%; bottom: -20px; font-size: 12px; animation-duration: 8s; animation-delay: 0s; }
+.star-particle:nth-child(2) { left: 15%; bottom: -20px; font-size: 8px; animation-duration: 12s; animation-delay: 1s; }
+.star-particle:nth-child(3) { left: 25%; bottom: -20px; font-size: 14px; animation-duration: 10s; animation-delay: 3s; }
+.star-particle:nth-child(4) { left: 35%; bottom: -20px; font-size: 10px; animation-duration: 9s; animation-delay: 2s; }
+.star-particle:nth-child(5) { left: 45%; bottom: -20px; font-size: 16px; animation-duration: 11s; animation-delay: 4s; }
+.star-particle:nth-child(6) { left: 55%; bottom: -20px; font-size: 9px; animation-duration: 13s; animation-delay: 0.5s; }
+.star-particle:nth-child(7) { left: 65%; bottom: -20px; font-size: 12px; animation-duration: 8s; animation-delay: 5s; }
+.star-particle:nth-child(8) { left: 72%; bottom: -20px; font-size: 7px; animation-duration: 14s; animation-delay: 2.5s; }
+.star-particle:nth-child(9) { left: 80%; bottom: -20px; font-size: 11px; animation-duration: 10s; animation-delay: 1.5s; }
+.star-particle:nth-child(10) { left: 88%; bottom: -20px; font-size: 13px; animation-duration: 9s; animation-delay: 3.5s; }
+.star-particle:nth-child(11) { left: 92%; bottom: -20px; font-size: 8px; animation-duration: 12s; animation-delay: 6s; }
+.star-particle:nth-child(12) { left: 10%; bottom: -20px; font-size: 10px; animation-duration: 11s; animation-delay: 7s; }
+.star-particle:nth-child(13) { left: 50%; bottom: -20px; font-size: 15px; animation-duration: 10s; animation-delay: 4.5s; }
+.star-particle:nth-child(14) { left: 30%; bottom: -20px; font-size: 9px; animation-duration: 13s; animation-delay: 6.5s; }
+.star-particle:nth-child(15) { left: 78%; bottom: -20px; font-size: 11px; animation-duration: 9s; animation-delay: 8s; }
+
+/* ── Gold shimmer ── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.gold-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 166, 35, 0.08) 25%,
+    rgba(245, 166, 35, 0.15) 50%,
+    rgba(245, 166, 35, 0.08) 75%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 4s ease-in-out infinite;
+}
+
+/* ── Service card image zoom ── */
+.service-card-img {
+  transition: transform 0.6s ease;
+}
+.service-card:hover .service-card-img {
+  transform: scale(1.08);
+}
+
+/* ── Suburb chip glow ── */
+.suburb-chip {
+  transition: all 0.3s ease;
+}
+.suburb-chip:hover {
+  box-shadow: 0 0 20px rgba(245, 166, 35, 0.4), 0 0 40px rgba(245, 166, 35, 0.15);
+  border-color: #F5A623;
+  color: #F5A623;
+}
